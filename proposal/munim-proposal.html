@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>Munim — Client Proposal</title>
+    <style>
+      :root {
+        --canvas: #fbfaf8;
+        --ink: #0b1221;
+        --muted: #5b6472;
+        --primary: #0f766e;
+        --primary-soft: #e7f4f2;
+        --warning: #b45309;
+        --warning-soft: #fef3e2;
+        --danger: #be123c;
+        --danger-soft: #fce8ec;
+        --success: #047857;
+        --success-soft: #e6f4ee;
+        --border: #eceae4;
+        --slate-soft: #eef1f4;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      @page { size: A4; margin: 0; }
+      html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body {
+        font-family: "Geist", ui-sans-serif, system-ui, sans-serif;
+        color: var(--ink);
+        background: #fff;
+        font-size: 11px;
+        line-height: 1.55;
+      }
+      h1, h2, h3, h4, .display { font-family: "Clash Display", ui-sans-serif, sans-serif; letter-spacing: -0.01em; }
+      .tnum { font-variant-numeric: tabular-nums; }
+
+      /* page system */
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        padding: 13mm 15mm;
+        position: relative;
+        page-break-after: always;
+        background: var(--canvas);
+      }
+      .page:last-child { page-break-after: auto; }
+      .page-foot {
+        position: absolute; bottom: 10mm; left: 16mm; right: 16mm;
+        display: flex; justify-content: space-between;
+        font-size: 9px; color: var(--muted);
+        border-top: 1px solid var(--border); padding-top: 6px;
+      }
+
+      /* cover */
+      .cover { background: linear-gradient(160deg, #0b1221 0%, #103f3a 60%, #0f766e 100%); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+      .cover .brandmark { width: 56px; height: 56px; border-radius: 16px; background: #0f766e; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+      .cover h1 { font-size: 56px; line-height: 1.02; margin-top: 26px; }
+      .cover .tag { font-size: 18px; color: #cdeee9; margin-top: 14px; max-width: 150mm; }
+      .cover .kicker { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #8fd6cd; font-weight: 600; }
+      .cover .prepared { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 16px 18px; backdrop-filter: blur(4px); }
+      .cover .prepared .row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 12px; }
+      .cover .prepared .row span:first-child { color: #9fd9d0; }
+      .cover .stats { display: flex; gap: 26px; margin-top: 8px; }
+      .cover .stats .s b { font-family: "Clash Display"; font-size: 30px; color: #fff; display: block; }
+      .cover .stats .s span { font-size: 11px; color: #bfe5df; }
+
+      /* generic */
+      .kicker { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); font-weight: 700; }
+      h2.sec { font-size: 27px; margin: 6px 0 4px; }
+      .lead { color: var(--muted); font-size: 12.5px; max-width: 165mm; }
+      .hr { height: 1px; background: var(--border); margin: 16px 0; }
+
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+      .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(11,18,33,.04), 0 8px 22px rgba(11,18,33,.05); }
+      .card.soft { background: var(--primary-soft); border-color: rgba(15,118,110,.18); }
+
+      .pill { display: inline-block; font-size: 9.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+      .pill.t { background: var(--primary-soft); color: var(--primary); }
+      .pill.w { background: var(--warning-soft); color: var(--warning); }
+      .pill.d { background: var(--danger-soft); color: var(--danger); }
+      .pill.s { background: var(--success-soft); color: var(--success); }
+
+      table { width: 100%; border-collapse: collapse; font-size: 11px; }
+      th { text-align: left; font-size: 9.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid var(--border); padding: 8px 6px; }
+      td { padding: 9px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      tr:last-child td { border-bottom: none; }
+
+      /* module block */
+      .mod { background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 10px 14px; box-shadow: 0 1px 2px rgba(11,18,33,.04); page-break-inside: avoid; }
+      .mod .hd { display: flex; align-items: center; gap: 10px; }
+      .mod .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; font-size: 17px; flex: none; }
+      .mod .no { font-family: "Clash Display"; font-size: 12px; color: var(--muted); }
+      .mod h3 { font-size: 15px; }
+      .mod .pain { color: var(--danger); font-size: 10.8px; margin-top: 8px; }
+      .mod .does { color: var(--ink); font-size: 11px; margin-top: 4px; }
+      .mod .wow { color: var(--primary); font-size: 10.6px; font-weight: 600; margin-top: 6px; }
+
+      .callout { background: var(--ink); color: #fff; border-radius: 16px; padding: 20px 22px; }
+      .callout h3 { font-size: 19px; color: #fff; }
+      .callout p { color: #c7cdd6; font-size: 12px; margin-top: 6px; }
+
+      ul.clean { list-style: none; }
+      ul.clean li { padding-left: 18px; position: relative; margin: 5px 0; font-size: 11px; }
+      ul.clean li:before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+
+      .price { background:#fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+      .price.feat { border: 2px solid var(--primary); box-shadow: 0 10px 30px rgba(15,118,110,.12); }
+      .price .amt { font-family: "Clash Display"; font-size: 26px; margin: 8px 0 2px; }
+      .price .per { font-size: 10px; color: var(--muted); }
+
+      .step { display: flex; gap: 12px; margin: 10px 0; }
+      .step .dot { width: 26px; height: 26px; border-radius: 999px; background: var(--primary); color:#fff; display: grid; place-items: center; font-family: "Clash Display"; font-size: 12px; flex: none; }
+    </style>
+  </head>
+  <body>
+    <!-- ============ COVER ============ -->
+    <section class="page cover">
+      <div>
+        <div class="brandmark">
+          <svg viewBox="0 0 32 32" width="30" height="30"><path d="M9 22V10h2.6l4.4 7 4.4-7H23v12h-2.4v-7.6L16.4 20h-.8L11.4 14.4V22H9z" fill="#fff"/></svg>
+        </div>
+        <div class="kicker" style="margin-top:22px">AI Practice OS for Chartered Accountants</div>
+        <h1>Munim</h1>
+        <p class="tag">The AI command center a CA firm runs its entire practice from — chasing, data-entry, reminders and filing-tracking, all automated.</p>
+      </div>
+
+      <div class="stats">
+        <div class="s"><b>2×</b><span>clients per team</span></div>
+        <div class="s"><b>0</b><span>missed deadlines</span></div>
+        <div class="s"><b>60%→91%</b><span>fees collected on time</span></div>
+        <div class="s"><b>25min→4s</b><span>bill data entry</span></div>
+      </div>
+
+      <div class="prepared">
+        <div class="row"><span>Prepared for</span><b>Chartered Accountant Firms</b></div>
+        <div class="row"><span>Prepared by</span><b>Lets Automation</b></div>
+        <div class="row"><span>Email</span><b>contact@letsautomation.com</b></div>
+        <div class="row"><span>Phone</span><b>+91 76002 40065</b></div>
+        <div class="row"><span>Website</span><b>letsautomation.com</b></div>
+        <div class="row"><span>Date</span><b>June 2026</b></div>
+      </div>
+    </section>
+
+    <!-- ============ 1. EXEC SUMMARY ============ -->
+    <section class="page">
+      <div class="kicker">The opportunity</div>
+      <h2 class="sec">Turn daily chaos into one calm dashboard</h2>
+      <p class="lead">Today a CA practice lives in WhatsApp, Excel and a dozen government portals. Work slips, deadlines get missed, fees go uncollected, and senior CAs burn hours on data entry. <b>Munim</b> puts the entire practice on one screen and lets AI do the chasing — so the same team handles twice the clients and never misses a deadline.</p>
+
+      <div class="hr"></div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="kicker">The story in one line</div>
+          <p style="font-size:13px;margin-top:8px;line-height:1.6">“Right now you live in WhatsApp and Excel. Munim does the chasing, the data entry, the reminders, and the filing-tracking <b>automatically</b> — so you handle 2× the clients with the same team, and never miss a deadline again.”</p>
+        </div>
+        <div class="card soft">
+          <div class="kicker">Why now</div>
+          <ul class="clean" style="margin-top:8px">
+            <li>GST/TDS/ITR/ROC deadline volume keeps rising</li>
+            <li>Clients expect instant, WhatsApp-speed answers</li>
+            <li>Department notices &amp; scrutiny are at record highs</li>
+            <li>AI now reads bills, notices &amp; books in seconds</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="kicker">What this document covers</div>
+      <div class="grid2" style="margin-top:10px">
+        <ul class="clean">
+          <li>The problems Munim removes</li>
+          <li>Every module, one by one (12 in total)</li>
+          <li>The “AI is alive” experience</li>
+        </ul>
+        <ul class="clean">
+          <li>Outcomes &amp; ROI for your firm</li>
+          <li>How the live version connects (GSTN, Tally, AI)</li>
+          <li>Rollout plan &amp; next steps</li>
+        </ul>
+      </div>
+
+      <div class="page-foot"><span>Munim — AI Practice OS for Chartered Accountants</span><span>Confidential · Prepared by Lets Automation</span></div>
+    </section>
+
+    <!-- ============ 2. THE PROBLEM ============ -->
+    <section class="page">
+      <div class="kicker">The problem</div>
+      <h2 class="sec">Where practices lose time &amp; money</h2>
+      <p class="lead">Each of these pains maps directly to a Munim module that removes it.</p>
+
+      <div class="card" style="margin-top:14px;padding:4px 14px">
+        <table>
+          <thead><tr><th style="width:34%">The daily pain</th><th>What it costs you</th><th style="width:26%">Munim fixes it with</th></tr></thead>
+          <tbody>
+            <tr><td><b>No status visibility</b></td><td>“Has this been filed?” calls, anxiety, fire-fighting</td><td><span class="pill t">Dashboard + Assistant</span></td></tr>
+            <tr><td><b>Scattered client info</b></td><td>Hunting across Excel, drive, email, chat</td><td><span class="pill t">Clients</span></td></tr>
+            <tr><td><b>Deadline panic</b></td><td>Late fees, penalties, lost trust</td><td><span class="pill t">Compliance Calendar</span></td></tr>
+            <tr><td><b>ITC mismatches</b></td><td>Blocked credit, scrutiny, reversals</td><td><span class="pill t">GST Reconciliation</span></td></tr>
+            <tr><td><b>Notices pile up</b></td><td>Missed reply windows, escalations</td><td><span class="pill t">Notices &amp; Litigation</span></td></tr>
+            <tr><td><b>Chasing documents</b></td><td>10 follow-ups per client, every month</td><td><span class="pill t">WhatsApp Bot</span></td></tr>
+            <tr><td><b>Manual data entry</b></td><td>Hours typing bills, human errors</td><td><span class="pill t">AI Invoice Extraction</span></td></tr>
+            <tr><td><b>“Who paid, who didn’t?”</b></td><td>Cash-flow gaps, awkward reminders</td><td><span class="pill t">Fees &amp; Payments</span></td></tr>
+            <tr><td><b>Slow onboarding</b></td><td>Weeks of KYC &amp; paperwork back-and-forth</td><td><span class="pill t">Onboarding Bot</span></td></tr>
+            <tr><td><b>No advisory upsell</b></td><td>Leaving revenue on the table</td><td><span class="pill t">P&amp;L + Advisory</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout" style="margin-top:16px">
+        <h3>The “AI is alive” difference</h3>
+        <p>A global AI Activity feed runs through the whole app showing the bot working in real time — “🔔 Reminder sent to Patel Textiles for GSTR-3B”, “📑 Extracted 14 line items from Shah Enterprises bills”, “⚖️ Response filed for Krishna Traders (ASMT-10)”. Your client <i>feels</i> the automation from the first three seconds.</p>
+      </div>
+
+      <div class="page-foot"><span>Munim — AI Practice OS</span><span>2 · The problem</span></div>
+    </section>
+
+    <!-- ============ 3. MODULES (part 1) ============ -->
+    <section class="page">
+      <div class="kicker">The product · 1 of 2</div>
+      <h2 class="sec">Every module, one by one</h2>
+      <p class="lead">Twelve connected modules — each kills a specific pain and feeds the shared AI activity feed.</p>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <div class="mod">
+          <div class="hd"><div class="ic">📊</div><div><div class="no">01</div><h3>Dashboard / Command Center</h3></div></div>
+          <div class="pain">Pain — no single view of the practice; status lives in people’s heads.</div>
+          <div class="does">One glance shows active clients, deadlines this week, documents pending, fees outstanding, filing progress, a revenue chart, and a live AI activity feed.</div>
+          <div class="wow">Wow — KPIs count up, the AI feed ticks live. “Whoa” in 3 seconds.</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">🤖</div><div><div class="no">02</div><h3>AI Assistant (Copilot)</h3></div></div>
+          <div class="pain">Pain — answers are buried across portals and spreadsheets.</div>
+          <div class="does">Ask in plain English — “Who has overdue filings?”, “How much fee is outstanding?”, “Show ITC at risk” — and get an instant answer drawn from live practice data, with one-click jump to the right screen.</div>
+          <div class="wow">Wow — a natural-language copilot over your whole practice.</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">👥</div><div><div class="no">03</div><h3>Clients</h3></div></div>
+          <div class="pain">Pain — client details scattered across tools.</div>
+          <div class="does">One organized place — GSTIN/PAN, services, next deadline, fee status — with a rich per-client profile (compliance, documents, fees, AI timeline).</div>
+          <div class="wow">Wow — copy-ready GSTIN/PAN, instant filtering, table &amp; card views.</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">📅</div><div><div class="no">04</div><h3>Compliance Calendar</h3></div></div>
+          <div class="pain">Pain — GST/TDS/ITR/ROC deadline panic.</div>
+          <div class="does">Every deadline across all clients on a calendar &amp; timeline. Overdue impossible to miss. Statutory dates (11th, 20th, 7th) baked in.</div>
+          <div class="wow">Wow — auto-reminders 7, 3 &amp; 1 day before, over WhatsApp + email. You did nothing.</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">🔍</div><div><div class="no">05</div><h3>GST Reconciliation (2B)</h3></div></div>
+          <div class="pain">Pain — ITC mismatches and blocked credit.</div>
+          <div class="does">Matches GSTR-2B against the purchase register line-by-line; flags mismatches, missing invoices and credit at risk; surfaces extra ITC to claim.</div>
+          <div class="wow">Wow — “₹15,120 ITC at risk — 3 vendors haven’t filed GSTR-1.”</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">⚖️</div><div><div class="no">06</div><h3>Notices &amp; Litigation</h3></div></div>
+          <div class="pain">Pain — notices pile up; reply windows get missed.</div>
+          <div class="does">A single inbox for GST &amp; income-tax notices. The AI reads each one, summarizes it, extracts the deadline, and drafts a ready-to-file response.</div>
+          <div class="wow">Wow — upload a notice → plain-English summary + draft reply in seconds.</div>
+        </div>
+      </div>
+
+      <div class="page-foot"><span>Munim — AI Practice OS</span><span>3 · Modules 01–06</span></div>
+    </section>
+
+    <!-- ============ 4. MODULES (part 2) ============ -->
+    <section class="page">
+      <div class="kicker">The product · 2 of 2</div>
+      <h2 class="sec">Modules, continued</h2>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <div class="mod">
+          <div class="hd"><div class="ic">💬</div><div><div class="no">07</div><h3>WhatsApp Document Collection Bot</h3></div></div>
+          <div class="pain">Pain — chasing clients 10 times for documents.</div>
+          <div class="does">A WhatsApp-style bot asks for the month’s documents, collects the files clients send, and auto-files them by client &amp; period — with read receipts and a “bot is typing” feel.</div>
+          <div class="wow">Wow — “247 documents auto-collected &amp; filed this month — zero manual chasing.”</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">📑</div><div><div class="no">08</div><h3>AI Invoice / Bill Extraction</h3></div></div>
+          <div class="pain">Pain — hours of manual data entry from bills.</div>
+          <div class="does">Drop bills &amp; invoices; the AI reads vendor, GSTIN, invoice no., dates and tax breakup, validates totals, and matches to the right client — with confidence scores.</div>
+          <div class="wow">Wow — “3 bills in 4 seconds · 100% matched.” Manual: ~25 min → 4 seconds.</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">💳</div><div><div class="no">09</div><h3>Fees &amp; Payments</h3></div></div>
+          <div class="pain">Pain — “who paid, who didn’t?” and awkward reminders.</div>
+          <div class="does">Auto-invoicing with a one-tap payment link and up to 3 polite reminders; printable GST invoices; a clear reminder timeline per invoice.</div>
+          <div class="wow">Wow — collection jumps from 60% to 91% on time. No follow-up calls.</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">🪪</div><div><div class="no">10</div><h3>Client Onboarding Bot</h3></div></div>
+          <div class="pain">Pain — onboarding takes weeks of KYC &amp; paperwork.</div>
+          <div class="does">A pipeline from invite → KYC (auto-validated PAN/GSTIN) → documents → e-signed engagement letter → activated, each step time-stamped and automated.</div>
+          <div class="wow">Wow — onboarding time: 2 weeks → 2 days. No paperwork.</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">📈</div><div><div class="no">11</div><h3>Quarterly P&amp;L + AI Advisory</h3></div></div>
+          <div class="pain">Pain — compliance work, but no advisory upsell.</div>
+          <div class="does">Auto-generated quarterly P&amp;L with charts and a real statement, plus AI advisory insights you can bill — margin trends, spend ROI, unclaimed credits.</div>
+          <div class="wow">Wow — “Munim drafts the insights, you bill for the advice.”</div>
+        </div>
+
+        <div class="mod">
+          <div class="hd"><div class="ic">🔐</div><div><div class="no">12</div><h3>Client Portal</h3></div></div>
+          <div class="pain">Pain — clients call to ask “mera filing hua?”</div>
+          <div class="does">A clean, client-facing portal showing filing status in plain language, documents they still owe (self-serve upload), invoices to pay, and a direct line to their CA.</div>
+          <div class="wow">Wow — clients self-check anytime; your phone stops ringing.</div>
+        </div>
+      </div>
+
+      <div class="page-foot"><span>Munim — AI Practice OS</span><span>4 · Modules 07–12</span></div>
+    </section>
+
+    <!-- ============ 5. OUTCOMES + LIVE/SECURITY ============ -->
+    <section class="page">
+      <div class="kicker">The payoff</div>
+      <h2 class="sec">What your firm gets</h2>
+
+      <div class="grid3" style="margin-top:14px">
+        <div class="card"><div class="amt display" style="font-size:30px;color:var(--primary)">2×</div><div style="font-size:11px;color:var(--muted)">clients handled with the same team</div></div>
+        <div class="card"><div class="amt display" style="font-size:30px;color:var(--success)">91%</div><div style="font-size:11px;color:var(--muted)">fees collected on time (from 60%)</div></div>
+        <div class="card"><div class="amt display" style="font-size:30px;color:var(--warning)">~95%</div><div style="font-size:11px;color:var(--muted)">less time on data entry &amp; chasing</div></div>
+      </div>
+
+      <div class="callout" style="margin-top:16px">
+        <h3>Same team. Double the clients. Zero missed deadlines.</h3>
+        <p>Munim removes the repetitive work — chasing, typing, reminding, tracking — and frees your CAs for the high-value advisory work clients actually pay a premium for.</p>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="kicker">From demo to live</div>
+      <h2 class="sec" style="font-size:20px">How the production version connects</h2>
+      <div class="grid2" style="margin-top:10px">
+        <div class="card">
+          <ul class="clean">
+            <li><b>GSTN</b> — live GSTR-1/3B/2B data &amp; filing status</li>
+            <li><b>Tally / Zoho / accounting</b> — books &amp; ledgers sync</li>
+            <li><b>Income-tax portal</b> — 26AS/AIS, notices, ITR</li>
+            <li><b>Vision AI</b> — bill, document &amp; notice reading</li>
+            <li><b>WhatsApp Business API</b> — the document &amp; reminder bot</li>
+            <li><b>Payment gateway / UPI</b> — invoices &amp; collections</li>
+          </ul>
+        </div>
+        <div class="card soft">
+          <div class="kicker">Security &amp; trust</div>
+          <ul class="clean" style="margin-top:8px">
+            <li>Bank-grade encryption in transit &amp; at rest</li>
+            <li>Role-based access (preparer → reviewer → partner)</li>
+            <li>Full audit trail of every automated action</li>
+            <li>Data residency in India</li>
+          </ul>
+          <p style="font-size:10px;color:var(--muted);margin-top:8px">Note: the shared demo is a high-fidelity clickable prototype — it shows the exact experience; the live build plugs into the systems listed here.</p>
+        </div>
+      </div>
+
+      <div class="page-foot"><span>Munim — AI Practice OS</span><span>5 · Outcomes &amp; architecture</span></div>
+    </section>
+
+    <!-- ============ 6. ROLLOUT + PRICING + CTA ============ -->
+    <section class="page">
+      <div class="kicker">Getting started</div>
+      <h2 class="sec">A simple, low-risk rollout</h2>
+
+      <div style="margin-top:12px">
+        <div class="step"><div class="dot">1</div><div><b>Discovery &amp; demo (Week 1)</b><div style="color:var(--muted)">Walk your team through Munim on your own client examples; agree scope.</div></div></div>
+        <div class="step"><div class="dot">2</div><div><b>Setup &amp; data import (Weeks 2–3)</b><div style="color:var(--muted)">Import clients, connect GSTN/accounting, configure reminders &amp; branding.</div></div></div>
+        <div class="step"><div class="dot">3</div><div><b>Pilot with 10–20 clients (Weeks 3–4)</b><div style="color:var(--muted)">Run live reminders, document collection &amp; extraction on a small set.</div></div></div>
+        <div class="step"><div class="dot">4</div><div><b>Full rollout &amp; training (Week 5+)</b><div style="color:var(--muted)">Onboard the whole client base; team training; ongoing support.</div></div></div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="kicker">What you get on a call</div>
+      <div class="grid2" style="margin-top:10px">
+        <div class="card soft">
+          <div class="kicker">A live, tailored walkthrough</div>
+          <ul class="clean" style="margin-top:8px">
+            <li>Munim run on your own client scenarios</li>
+            <li>A rollout mapped to your client base</li>
+            <li>Answers on integrations &amp; security</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="kicker">A plan that fits your firm</div>
+          <ul class="clean" style="margin-top:8px">
+            <li>Scope agreed to your practice size</li>
+            <li>Phased pilot before full rollout</li>
+            <li>Hands-on team onboarding &amp; support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:16px;background:linear-gradient(120deg,#0f766e,#0b1221)">
+        <h3>Next step: a 30-minute live demo</h3>
+        <p>We’ll run Munim on your own client scenarios and map a rollout for your firm. Reach out to book a slot.</p>
+        <p style="margin-top:10px;color:#bfe5df"><b>📧 contact@letsautomation.com</b> &nbsp;·&nbsp; <b>📞 +91 76002 40065</b> &nbsp;·&nbsp; <b>🌐 letsautomation.com</b></p>
+      </div>
+
+      <div class="page-foot"><span>Munim — AI Practice OS for Chartered Accountants</span><span>6 · Rollout &amp; next steps</span></div>
+    </section>
+  </body>
+</html>

@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Munim design system tokens (also available as Tailwind colors) */
+    --canvas: #fbfaf8;
+    --ink: #0b1221;
+    --muted-text: #5b6472;
+    --primary: #0f766e;
+    --primary-hover: #0d5f58;
+    --primary-soft: #e7f4f2;
+    --warning: #b45309;
+    --warning-soft: #fef3e2;
+    --danger: #be123c;
+    --danger-soft: #fce8ec;
+    --success: #047857;
+    --success-soft: #e6f4ee;
+    --border: #eceae4;
+    --shadow-soft: 0 1px 2px rgba(11, 18, 33, 0.04), 0 8px 24px rgba(11, 18, 33, 0.06);
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: "Geist Sans", "General Sans", ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Clash Display", ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  /* Money / numbers always use tabular figures */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Thin, subtle scrollbar that fits the premium aesthetic */
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    background: #dcd9d1;
+    border-radius: 9999px;
+  }
+  .scrollbar-slim::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
